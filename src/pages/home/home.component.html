@@ -1,0 +1,184 @@
+<!-- Breadcrumbs -->
+<div class="flex">
+  <div class="breadcrumbs text-xs font-bold text-gray-600 mt-2">
+    <ul>
+      <li>SuperAgentPortal</li>
+      <li class="breadcrumb-active">Home</li>
+    </ul>
+  </div>
+</div>
+
+<!-- End Breadcrumbs -->
+
+<!-- top section -->
+<div class="flex flex-row lg:items-center mt-4">
+  <div class="w-1/2 lg:w-2/5 flex flex-col gap-1">
+    <h2 class="text text-2xl font-semibold text">Hello, DOE JOHN!</h2>
+    <span class="text-xs text">Welcome to the SuperAgent Portal</span>
+  </div>
+  <div class="w-1/2 lg:w-1/5 flex flex-col gap-1">
+    <h2 class="text text-xs">Active Subagents</h2>
+    <span class="text-2xl font-semibold text">0</span>
+  </div>
+  <div class="w-1/2 lg:w-1/5 flex flex-col gap-1">
+    <h2 class="text text-xs">Total Subagents</h2>
+    <span class="text-2xl font-semibold text">0</span>
+  </div>
+  <div class="w-1/2 lg:w-1/5 flex items-center justify-end">
+    <button
+      title="btn"
+      class="btn btn-dark bg-black text-white rounded-full border border-gray-500 w-40"
+    >
+      + Add Subagents
+    </button>
+  </div>
+</div>
+<!-- end top section -->
+
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-2 my-8">
+  <!-- card -->
+  <div class="flex">
+    <div class="custom-card">
+      <div class="flex justify-between items-center">
+        <span class="text text-xs ms-0 lg:ms-1">Unallocated Balance</span>
+        <img width="18" height="18" src="assets/money.svg" alt="banknotes" />
+      </div>
+      <!-- card body -->
+      <h3 class="text-2xl font-semibold text">
+        {{ balance | currency : "GMD" : "symbol" : "1.2-2" }}
+      </h3>
+
+      <!-- end card body -->
+    </div>
+  </div>
+  <!-- end card -->
+  <!-- card -->
+  <div class="flex lg:justify-center">
+    <div class="custom-card">
+      <div class="flex justify-between items-center">
+        <span class="text text-xs ms-0 lg:ms-1">Running Balance</span>
+        <img width="18" height="18" src="assets/money.svg" alt="banknotes" />
+      </div>
+      <!-- card body -->
+      <h3 class="text-2xl font-semibold text">
+        {{ balance | currency : "GMD" : "symbol" : "1.2-2" }}
+      </h3>
+      <!-- end card body -->
+    </div>
+  </div>
+  <!-- end card -->
+  <!-- card -->
+  <div class="flex lg:justify-end">
+    <div class="custom-card">
+      <div class="flex justify-between items-center">
+        <span class="text text-xs ms-0 lg:ms-1">Commission Value</span>
+        <img width="18" height="18" src="assets/money.svg" alt="banknotes" />
+      </div>
+      <!-- card body -->
+      <h3 class="text-2xl font-semibold text">
+        {{ balance | currency : "GMD" : "symbol" : "1.2-2" }}
+      </h3>
+      <!-- end card body -->
+    </div>
+  </div>
+  <!-- end card -->
+  <!-- card -->
+  <div class="flex lg:justify-end">
+    <div class="custom-card">
+      <div class="flex justify-between items-center">
+        <span class="text text-xs ms-0 lg:ms-1">Total Transactions</span>
+        <img width="18" height="18" src="assets/stats.svg" alt="banknotes" />
+      </div>
+      <!-- card body -->
+      <h3 class="text-2xl font-semibold text">5</h3>
+      <!-- end card body -->
+    </div>
+  </div>
+  <!-- end card -->
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-4 mb-8">
+  <div class="custom-xl-card">
+    <div class="flex justify-between items-center">
+      <span class="text text-sm">Transaction Metrics</span>
+      <div class="bg-transparent p-1">
+        <img width="18" height="18" src="assets/stats.svg" alt="banknotes" />
+      </div>
+    </div>
+    @if(emptyState){
+      <div class="flex justify-center items-center">
+        <img alt="empty" src="/assets/empty.svg" class="w-full h-64"/>
+        
+      </div>
+      <div class="text-red-600 text-sm font-medium text-center">You have no transaction metrics available now!</div>
+    }
+  </div>
+  <div class="custom-xl-card">
+    <div class="flex justify-between items-center">
+      <span class="text text-sm">Recent Transactions</span>
+      <div class="flex gap-4 items-center">
+        <div
+          routerLink="/reports" class="bg-transparent p-1 rounded-full border border-[#d1d1d1] cursor-pointer"
+        >
+          <img width="18" height="18" src="assets/view.svg" alt="banknotes" />
+        </div>
+        <div
+          routerLink="/float" class="bg-transparent p-1 rounded-full border border-[#d1d1d1] cursor-pointer"
+        >
+          <img width="18" height="18" src="assets/add.svg" alt="banknotes" />
+        </div>
+      </div>
+    </div>
+    @if(recentTrxns.length === 0){
+  <div class="flex justify-center items-center">
+        <img alt="empty" src="/assets/empty.svg" class="w-full h-64"/>
+        
+      </div>
+      <div class="text-red-600 text-sm font-medium text-center">You have no transaction metrics available now!</div>
+    }
+    @else {
+      <div class="my-auto">
+   @for(trxn of recentTrxns;track trxn.id){
+        <div
+    class="w-full bg-transparent rounded-xl p-3 border border-[#d1d1d1] dark:border-gray-500 my-4 border-green shadow-sm"
+  >
+    <div class="flex justify-between items-center">
+        <div class="flex items-center justify-center gap-2">
+  <img class="h-6 w-6" src="/assets/moneytransfer.svg" alt="exchange-dollar"/>
+  <div class="flex flex-col gap-1">
+<span class="text-xs text font-extrabold">{{trxn.subagentCode}} - {{trxn.creditAccountName}}</span>
+<span class="text-xs text-gray-400">{{trxn.approvalDate | date : "dd MMM, y h:mm:ss a"}}</span>
+  </div>
+      </div>
+      <div class="flex flex-col items-end justify-end gap-1">
+       <span class="text-xs text font-extrabold">- {{trxn.amount | currency : "GMD" : "symbol" : "1.2-2"}}</span>
+       <span class="text-xs" [ngClass]="getStatus(trxn.status)">{{trxn.status}}</span>
+      </div>
+    
+    </div>
+  </div>
+      }
+      </div>
+   
+    }
+
+  </div>
+</div>
+
+<div class="mb-8">
+    <div class="custom-2xl-card">
+    <div class="flex justify-between items-center">
+      <span class="text text-sm">Monthly Analytics</span>
+      <div class="bg-transparent p-1">
+        <img width="18" height="18" src="assets/analytics.svg" alt="banknotes" />
+      </div>
+    </div>
+        @if(emptyState){
+      <div class="flex justify-center items-center">
+        <img alt="empty" src="/assets/empty.svg" class="w-full h-64"/>
+        
+      </div>
+      <div class="text-red-600 text-sm font-medium text-center">You have no transaction metrics available now!</div>
+    }
+  </div>
+</div>

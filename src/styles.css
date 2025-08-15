@@ -1,1 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
+/* color green - #75bf44*/
+/* color blue - #0b2675*/
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap");
+@import "primeicons/primeicons.css";
+@import "tailwindcss";
+@plugin "daisyui" {
+  /* themes: light --default, night --prefersdark; */
+  themes: false;
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: "Comfortaa", sans-serif;
+}
+
+.nav-links {
+  @apply text-white dark:text-gray-400 hover:text-white dark:hover:text-gray-300 hover:border-[#75bf44] hover:bg-[#75bf44];
+}
+.active {
+  @apply btn-active bg-[#75bf44] dark:text-white;
+}
+
+.text {
+  @apply text-gray-900 dark:text-gray-300;
+}
+
+.custom-card-container {
+  @apply w-full lg:w-70 bg-[#eef1ee] dark:bg-transparent p-3 rounded-3xl flex flex-col border border-[#d1d1d1] dark:border-gray-500 shadow-sm gap-1 hover:border-[#d1d1d1];
+}
+
+.custom-card-body {
+  @apply w-full h-full bg-[#a4f5a6] dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded-3xl p-5 flex flex-col gap-1;
+}
+.text-secondary {
+  @apply text-[#75bf44];
+}
+.breadcrumb-active {
+  @apply text-[#0b2675] dark:text-white font-extrabold;
+}
+.custom-card {
+  @apply p-4 border border-[#d1d1d1] dark:border-gray-500 bg-[#ffffff] dark:bg-transparent rounded-2xl flex flex-col gap-4 w-full lg:w-70 shadow-sm shadow-gray-300 dark:shadow-neutral-100 transition-transform duration-300 hover:scale-105;
+}
+.custom-xl-card {
+  @apply p-4 h-[450px] w-full border border-[#d1d1d1] dark:border-gray-500 bg-[#ffffff] dark:bg-transparent rounded-2xl shadow-sm shadow-gray-300 dark:shadow-neutral-100;
+}
+.custom-2xl-card {
+  @apply p-4 h-[500px] w-full border border-[#d1d1d1] dark:border-gray-500 bg-[#ffffff] dark:bg-transparent rounded-2xl shadow-sm shadow-gray-300 dark:shadow-neutral-100;
+}
+.border-green {
+  @apply border hover:border-[#75bf44];
+}
+.custom-navbar {
+  @apply inset-x-0 sticky top-0.5 z-50 bg-[#0b2675] dark:bg-gray-900 border dark:border-gray-400 rounded-2xl;
+}
